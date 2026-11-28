@@ -25,7 +25,7 @@ devops-robot-demo/
 ```
 
 ## Fase 1 - Crear el repositorio
-**1. ¿Qué ocurre exactamente en el valor límite de 0.5 metros?**
+**¿Qué ocurre exactamente en el valor límite de 0.5 metros?**
 Cuando la distancia es exactamente de 0.5 metros, la función devuelve False, indicando que el robot debe detenerse. Esto ocurre porque la condición utiliza el operador >, que exige que la distancia sea estrictamente superior a 0.5. Si se usara >=, el robot podría avanzar cuando la distancia fuera exactamente de 0.5. 
 
 
@@ -41,6 +41,13 @@ Esto nos permite detectar errores incluso si no se ejecutaron las pruebas de for
 https://github.com/ftgzm9knrd-ship-it/devops-robot-demo/actions/workflows/ci.yml
 
 **Evidencias correspondientes**
+ContinuousIntegration
 ![1_ContinuousIntegration](images/1_ContinuousIntegration.png)
+
+
+Workflow log
 ![2_WorkflowLog](images/2_WorkflowLog.png)
+
+
+Run Tests
 ![3_RunTests](images/3_RunTests.png)
