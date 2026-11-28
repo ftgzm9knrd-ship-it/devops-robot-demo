@@ -25,7 +25,7 @@ devops-robot-demo/
 ```
 
 ## Fase 1 - Crear el repositorio
-1. ¿Qué ocurre exactamente en el valor límite de 0.5 metros?
+**1. ¿Qué ocurre exactamente en el valor límite de 0.5 metros?**
 Cuando la distancia es exactamente de 0.5 metros, la función devuelve False, indicando que el robot debe detenerse. Esto ocurre porque la condición utiliza el operador >, que exige que la distancia sea estrictamente superior a 0.5. Si se usara >=, el robot podría avanzar cuando la distancia fuera exactamente de 0.5. 
 
 
