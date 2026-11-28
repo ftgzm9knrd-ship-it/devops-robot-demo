@@ -29,3 +29,18 @@ devops-robot-demo/
 Cuando la distancia es exactamente de 0.5 metros, la función devuelve False, indicando que el robot debe detenerse. Esto ocurre porque la condición utiliza el operador >, que exige que la distancia sea estrictamente superior a 0.5. Si se usara >=, el robot podría avanzar cuando la distancia fuera exactamente de 0.5. 
 
 
+## Fase 2 - Integración continua
+**¿Qué evento dispara el pipeline?**
+El pipeline se ejecuta automáticamente cuando se hace un push o se realiza un push al branch main. Esto permite verificar que los cambios no introducen errores antes de incorporarlos al branch principal.
+
+**¿Qué ocurriría si se modifica el código sin ejecutar las pruebas localmente?**
+GitHub ejecuta automáticamente las pruebas definidas en el workflow mediante Actions. Si alguna de las pruebas falla, la ejecución aparecerá como fallida.
+Esto nos permite detectar errores incluso si no se ejecutaron las pruebas de forma local.
+
+**Ejecución en GitHub Actions:** 
+https://github.com/ftgzm9knrd-ship-it/devops-robot-demo/actions/workflows/ci.yml
+
+**Evidencias correspondientes**
+![1_ContinuousIntegration](images/1_ContinuousIntegration.png)
+![2_WorkflowLog](images/2_WorkflowLog.png)
+![3_RunTests](images/3_RunTests.png)
