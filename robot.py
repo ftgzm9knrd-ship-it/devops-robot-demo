@@ -4,4 +4,4 @@ def can_move(distance: float) -> bool:
     if distance < 0:
         raise ValueError("Distance cannot be negative")
     
-    return distance > 0.1
+    return distance > 0.5
