@@ -2,6 +2,7 @@
 Alejandro García 
 
 **Repositorio URL:** https://github.com/ftgzm9knrd-ship-it/devops-robot-demo
+
 **Ejecución en GitHub Actions:**  https://github.com/ftgzm9knrd-ship-it/devops-robot-demo/actions/workflows/ci.yml
 
 
@@ -45,15 +46,15 @@ Esto nos permite detectar errores incluso si no se ejecutaron las pruebas de for
 
 **Evidencias correspondientes**
 
-Continuous Integration
+* **Continuous Integration**
 ![1_ContinuousIntegration](images/1_ContinuousIntegration.png)
 
 
-Workflow log
+* **Workflow log**
 ![2_WorkflowLog](images/2_WorkflowLog.png)
 
 
-Run Tests
+* **Run Tests**
 ![3_RunTests](images/3_RunTests.png)
 
 
@@ -68,38 +69,38 @@ Porque las pruebas representan el comportamiento esperado del programa. Modifica
 
 **Evidencias del error en el Pull Request**
 
-Pull Request después de la corrección
+* **Pull Request después de la corrección**
 ![1_error_pull_request](images/1_error_pull_request.png)
 
 
-Continuous Integration
+* **Continuous Integration**
 ![2_error_continuousintegration_pull_request](images/2_error_continuousintegration_pull_request.png)
 
 
-Workflow log
+* **Workflow log**
 ![3_error_WorkflowLog_pull_request](images/3_error_WorkflowLog_pull_request.png)
 
 
-Run Tests
+* **Run Tests**
 ![4_error_run_tests_pull_request](images/4_error_run_tests_pull_request.png)
 
 
 
 **Evidencias después de reparar el error en el Pull Request**
 
-Error en pull request
+* **Error en pull request**
 ![1_pull_request](images/1_pull_request.png)
 
 
-Continuous Integration
+* **Continuous Integration**
 ![2_ContinuousIntegration_pull_request](images/2_ContinuousIntegration_pull_request.png)
 
 
-Workflow log
+* **Workflow log**
 ![3_Workflowlog_pull_request](images/3_Workflowlog_pull_request.png)
 
 
-Run Tests
+* **Run Tests**
 ![4_Run_tests_pull_request](images/4_Run_tests_pull_request.png)
 
 
@@ -116,20 +117,21 @@ Una etiqueta de versión no equivale a desplegar en producción porque únicamen
 
 **Evidencias**
 
-Continuous Integration
+* **Continuous Integration**
 ![1_version_ContinuousIntegration](images/1_version_ContinuousIntegration.png)
 
 
-Workflow log
+* **Workflow log**
 ![2_version_workflow_1](images/2_version_workflow_1.png)
 ![2_version_workflow_2](images/2_version_workflow_2.png)
 
 
-Run Tests
+* **Run Tests**
 ![3_version_runtests](images/3_version_runtests.png)
 
 
-Se generó un comprimido que al descargarlo contenía dos archivos:
+* **Se generó un comprimido que al descargarlo contenía dos archivos:**
+
 ![robot-demo](images/robot-demo.png)
 
 
@@ -169,19 +171,19 @@ Posteriormente, se integró esta comprobación en el workflow ci.yml de GitHub A
 
 **Evidencias**
 
-Auditoría local de dependencias.
+* **Auditoría local de dependencias.**
 ![1_PipAuditLocal](images/1_PipAuditLocal.png)
 
 
-Ejecución satisfactoria de pip-audit en GitHub Actions.
+* **Ejecución satisfactoria de pip-audit en GitHub Actions.**
 ![2_PipAuditGitHubActions](images/2_PipAuditGitHubActions.png)
 
 
-Registro del paso de auditoría dentro del pipeline.
+* **Registro del paso de auditoría dentro del pipeline.**
 ![3_PipAuditLog](images/3_PipAuditLog.png)
 
 
-Commit con la incorporación de la comprobación de seguridad.
+* **Commit con la incorporación de la comprobación de seguridad.**
 ![4_PipAuditCommit](images/4_PipAuditCommit.png)
 
 
@@ -196,15 +198,15 @@ Se configuró el análisis para el lenguaje Python. Tras revisar el apartado de 
 
 **Evidencias**
 
-Activación CodeQL
+* **Activación CodeQL**
 ![1_CodeQLActivation](images/1_CodeQLActivation.png)
 
 
-CodeQL Workflow
+* **CodeQL Workflow**
 ![2_CodeQLWorflow](images/2_CodeQLWorflow.png)
 
 
-CodeQL Summary
+* **CodeQL Summary**
 ![3_CodeQLSummary](images/3_CodeQLSummary.png)
 
 
