@@ -1,6 +1,10 @@
 # Práctica 1 - Ciclo básico DevOps con GitHub Actions
 Alejandro García 
 
+**Repositorio URL:** https://github.com/ftgzm9knrd-ship-it/devops-robot-demo
+**Ejecución en GitHub Actions:**  https://github.com/ftgzm9knrd-ship-it/devops-robot-demo/actions/workflows/ci.yml
+
+
 ## Descripción
 Este proyecto implementa un módulo básico de toma de decisiones para un robot móvil. El módulo recibe mediciones de distancia procedentes de un sensor y determina si el robot puede avanzar en función de un umbral.
 
@@ -17,6 +21,7 @@ devops-robot-demo/
 ├── test_robot.py
 ├── requirements.txt
 ├── README.md
+├── AI_USAGE.md
 ├── .gitignore
 └── .github/
     └── workflows/
@@ -31,14 +36,12 @@ Cuando la distancia es exactamente de 0.5 metros, la función devuelve False, in
 
 ## Fase 2 - Integración continua
 **¿Qué evento dispara el pipeline?**
-El pipeline se ejecuta automáticamente cuando se hace un push o se realiza un push al branch main. Esto permite verificar que los cambios no introducen errores antes de incorporarlos al branch principal.
+El pipeline se ejecuta automáticamente cuando se realiza un push al branch main o cuando se abre o actualiza un Pull Request dirigido a main. Esto permite verificar que los cambios no introducen errores antes de incorporarlos al branch principal.
 
 **¿Qué ocurriría si se modifica el código sin ejecutar las pruebas localmente?**
 GitHub ejecuta automáticamente las pruebas definidas en el workflow mediante Actions. Si alguna de las pruebas falla, la ejecución aparecerá como fallida.
 Esto nos permite detectar errores incluso si no se ejecutaron las pruebas de forma local.
 
-**Ejecución en GitHub Actions:** 
-https://github.com/ftgzm9knrd-ship-it/devops-robot-demo/actions/workflows/ci.yml
 
 **Evidencias correspondientes**
 
@@ -65,7 +68,7 @@ Porque las pruebas representan el comportamiento esperado del programa. Modifica
 
 **Evidencias del error en el Pull Request**
 
-Error en pull request
+Pull Request después de la corrección
 ![1_error_pull_request](images/1_error_pull_request.png)
 
 Continuous Integration
@@ -100,3 +103,55 @@ Run Tests
 
 
 ## Fase 4 - Entrega automatizada
+
+Después de haber realizado las acciones necesarias indicadas en la documentos se detectó lo siguiente:
+1. El workflow se activa cuando se publica una etiqueta Git cuyo nombre comienza por v, por ejemplo, v1.0.0. Esto permite identificar versiones concretas del proyecto y generar automáticamente sus artefactos.
+2. La Integración Continua comprueba automáticamente que los cambios en el código no introduzcan errores mediante la ejecución de pruebas. Continuous Delivery amplía este proceso al validar una versión del proyecto y generar un paquete descargable que puede utilizarse para su distribución.
+3. El archivo robot-demo.tar.gz contiene los archivos robot.py y README.md, previamente copiados a la carpeta dist.
+
+**¿Por qué una etiqueta de versión no equivale a desplegar en producción?**
+Una etiqueta de versión no equivale a desplegar en producción porque únicamente identifica una versión específica del código, mientras que el despliegue implica instalar o publicar esa versión en un entorno real para que pueda ser utilizada por los usuarios. En esta práctica, la etiqueta v1.0.0 activa el workflow de Continuous Delivery, que valida el código y genera un paquete descargable, pero no lo instala ni lo ejecuta en un entorno de producción.
+
+
+Continuous Integration
+![1_version_ContinuousIntegration](images/1_version_ContinuousIntegration.png)
+
+
+Workflow log
+![2_version_workflow_1](images/2_version_workflow_1.png)
+![2_version_workflow_2](images/2_version_workflow_2.png)
+
+
+Run Tests
+![3_version_runtests](images/3_version_runtests.png)
+
+
+
+Se generó un comprimido que al descargarlo contenía dos archivos:
+![robot-demo](images/robot-demo.png)
+
+
+## Fase 5 - Reflexión
+
+**1. ¿Qué ventajas ofrece ejecutar las pruebas mediante CI frente a ejecutarlas únicamente de forma local?**
+CI no solamente sirve cuando olvidamos ejecutar las pruebas localmente. Su ventaja es que automatiza las comprobaciones en un entorno común, independientemente de que cada desarrollador las haya ejecutado en su equipo.
+
+**2. ¿Qué ocurre cuando un Pull Request contiene cambios que hacen fallar las pruebas?**
+Un Pull Request con pruebas fallidas no necesariamente bloquea el merge por sí solo. En nuestro caso, la regla de protección de main es la que impide integrarlo mientras el check test no pase.
+
+**3. ¿Por qué es importante proteger la rama main y exigir que el check test pase antes de permitir un merge?**
+Nos funciona como una medida preventiva para evitar ingresar código no testeado en la rama principal.
+
+**4. ¿Cuál es la diferencia entre CI, Continuous Delivery y Continuous Deployment?**
+• Continuous Integration (CI): integra cambios frecuentemente y ejecuta comprobaciones automatizadas, como pruebas unitarias, para detectar errores cuanto antes.
+• Continuous Delivery: mantiene el software en condiciones de ser publicado y genera versiones preparadas para su distribución. El paso a producción puede requerir aprobación manual.
+• Continuous Deployment: automatiza también el despliegue en producción cuando todos los controles del pipeline se superan, sin necesitar una aprobación manual.
+
+**5. ¿Consideras que cuatro pruebas unitarias son suficientes para desplegar un robot real? ¿Qué otras comprobaciones añadirías?**
+No, considero que cuatro pruebas unitarias no son suficientes para desplegar un robot real, ya que únicamente comprueban algunos comportamientos específicos del programa, pero no garantizan que todo el sistema funcione correctamente en condiciones reales.
+
+Añadiría pruebas de integración para comprobar la comunicación entre los sensores, el software y los motores; pruebas de funcionamiento con diferentes distancias y condiciones ambientales; pruebas de seguridad para verificar que el robot se detenga ante obstáculos o situaciones inesperadas; y pruebas de rendimiento y resistencia para comprobar su comportamiento durante periodos prolongados de funcionamiento.
+
+También utilizaría simulaciones antes de realizar pruebas físicas, para reducir riesgos y detectar posibles fallos sin poner en peligro a personas o equipos.
+
+
