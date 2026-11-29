@@ -71,6 +71,7 @@ Porque las pruebas representan el comportamiento esperado del programa. Modifica
 Pull Request después de la corrección
 ![1_error_pull_request](images/1_error_pull_request.png)
 
+
 Continuous Integration
 ![2_error_continuousintegration_pull_request](images/2_error_continuousintegration_pull_request.png)
 
@@ -113,6 +114,8 @@ Después de haber realizado las acciones necesarias indicadas en la documentos s
 Una etiqueta de versión no equivale a desplegar en producción porque únicamente identifica una versión específica del código, mientras que el despliegue implica instalar o publicar esa versión en un entorno real para que pueda ser utilizada por los usuarios. En esta práctica, la etiqueta v1.0.0 activa el workflow de Continuous Delivery, que valida el código y genera un paquete descargable, pero no lo instala ni lo ejecuta en un entorno de producción.
 
 
+**Evidencias**
+
 Continuous Integration
 ![1_version_ContinuousIntegration](images/1_version_ContinuousIntegration.png)
 
@@ -124,7 +127,6 @@ Workflow log
 
 Run Tests
 ![3_version_runtests](images/3_version_runtests.png)
-
 
 
 Se generó un comprimido que al descargarlo contenía dos archivos:
@@ -154,4 +156,60 @@ Añadiría pruebas de integración para comprobar la comunicación entre los sen
 
 También utilizaría simulaciones antes de realizar pruebas físicas, para reducir riesgos y detectar posibles fallos sin poner en peligro a personas o equipos.
 
+
+## Complemento de seguridad
+## pip-audit
+
+Como mejora adicional del pipeline de integración continua, se incorporó pip-audit, una herramienta que permite identificar vulnerabilidades de seguridad conocidas en las dependencias de Python del proyecto.
+
+Primero se realizó una auditoría local mediante el comando pip-audit -r requirements.txt. El resultado fue No known vulnerabilities found, por lo que no se identificaron vulnerabilidades conocidas en las dependencias analizadas.
+
+Posteriormente, se integró esta comprobación en el workflow ci.yml de GitHub Actions, de manera que la auditoría se ejecuta automáticamente junto con las pruebas unitarias.
+
+
+**Evidencias**
+
+Auditoría local de dependencias.
+![1_PipAuditLocal](images/1_PipAuditLocal.png)
+
+
+Ejecución satisfactoria de pip-audit en GitHub Actions.
+![2_PipAuditGitHubActions](images/2_PipAuditGitHubActions.png)
+
+
+Registro del paso de auditoría dentro del pipeline.
+![3_PipAuditLog](images/3_PipAuditLog.png)
+
+
+Commit con la incorporación de la comprobación de seguridad.
+![4_PipAuditCommit](images/4_PipAuditCommit.png)
+
+
+## GitHub CodeQL
+
+Como mejora adicional del proyecto, se habilitó GitHub CodeQL para realizar análisis estático del código fuente e identificar posibles vulnerabilidades y patrones de programación inseguros.
+
+Se utilizó la configuración predeterminada (Default setup) de GitHub, que permite automatizar el análisis sin necesidad de crear o mantener manualmente un workflow adicional.
+
+Se configuró el análisis para el lenguaje Python. Tras revisar el apartado de Code Scanning, no se encontraron alertas de seguridad.
+
+
+**Evidencias**
+
+Activación CodeQL
+![1_CodeQLActivation](images/1_CodeQLActivation.png)
+
+
+CodeQL Workflow
+![2_CodeQLWorflow](images/2_CodeQLWorflow.png)
+
+
+CodeQL Summary
+![3_CodeQLSummary](images/3_CodeQLSummary.png)
+
+
+## ¿Qué controles añadirías antes de autorizar un despliegue real en un robot móvil?
+Antes de autorizar el despliegue real de un robot móvil, las pruebas unitarias y el análisis estático no bastan; es necesario incorporar validación de sensores y detección de obstáculos, pruebas de simulación en escenarios críticos y mecanismos de seguridad física. 
+
+En definitiva, garantizar un despliegue seguro exige integrar pruebas de software y seguridad física, ya que en un robot móvil un fallo no solo interrumpe un servicio, sino que puede provocar daños materiales o poner en riesgo a las personas.
 
