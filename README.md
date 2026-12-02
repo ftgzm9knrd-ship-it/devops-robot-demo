@@ -159,7 +159,7 @@ Añadiría pruebas de integración para comprobar la comunicación entre los sen
 También utilizaría simulaciones antes de realizar pruebas físicas, para reducir riesgos y detectar posibles fallos sin poner en peligro a personas o equipos.
 
 
-## Complemento de seguridad
+## Fase 6 - Complemento de seguridad
 ## pip-audit
 
 Como mejora adicional del pipeline de integración continua, se incorporó pip-audit, una herramienta que permite identificar vulnerabilidades de seguridad conocidas en las dependencias de Python del proyecto.
@@ -215,3 +215,39 @@ Antes de autorizar el despliegue real de un robot móvil, las pruebas unitarias 
 
 En definitiva, garantizar un despliegue seguro exige integrar pruebas de software y seguridad física, ya que en un robot móvil un fallo no solo interrumpe un servicio, sino que puede provocar daños materiales o poner en riesgo a las personas.
 
+
+## Diagrama del flujo de trabajo
+
+```mermaid
+flowchart TD
+    A["Repositorio en GitHub"]
+    A --> B["Crear rama feature/obstacle-detection"]
+    B --> C["Desarrollar mejora"]
+    C --> D["Subir cambios (Push)"]
+    D --> E["Crear Pull Request hacia main"]
+    E --> F["GitHub Actions - CI"]
+    F --> G["Auditoría de dependencias (pip-audit)"]
+    G --> H["Pruebas unitarias (pytest)"]
+    H --> I{"¿Todas las comprobaciones pasan?"}
+    I -->|No| J["Corregir errores"]
+    J --> D
+    I -->|Sí| K["Merge en main"]
+    K --> L["Crear etiqueta v1.0.0"]
+    L --> M["GitHub Actions - CD"]
+    M --> N["Validar el proyecto"]
+    N --> O["Generar artefacto robot-demo.tar.gz"]
+
+    A -.-> P["CodeQL"]
+    P -.-> Q["Análisis estático del código"]
+```
+
+### Descripción del proceso
+
+1. **Control de versiones:** se utilizó Git para gestionar los cambios del proyecto y GitHub para alojar el repositorio.
+2. **Desarrollo mediante ramas:** se creó la rama `feature/obstacle-detection` para implementar y probar una mejora sin modificar directamente `main`.
+3. **Integración continua (CI):** al abrir o actualizar un Pull Request hacia `main`, GitHub Actions ejecutó la auditoría de dependencias mediante `pip-audit` y las pruebas unitarias con `pytest`.
+4. **Revisión e integración:** después de corregir los errores detectados y obtener resultados satisfactorios, se integraron los cambios en `main` mediante un Pull Request.
+5. **Seguridad:** se incorporó CodeQL para realizar análisis estático del código fuente y detectar posibles problemas de seguridad.
+6. **Entrega continua (CD):** se creó la etiqueta `v1.0.0`, que activó el workflow de entrega. Este validó el proyecto y generó el artefacto `robot-demo.tar.gz`.
+
+Este flujo permite automatizar comprobaciones de calidad y seguridad, mantener un historial de cambios y generar una versión empaquetada del proyecto.
